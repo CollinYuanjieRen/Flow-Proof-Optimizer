@@ -44,7 +44,7 @@ Suppose a 300-line construction is absent from every selected proof. Factoring t
 | 3. Shared intermediate derivations | Search for repeated runs of source lines and typed subterms. Work backward from a common conclusion. When the proof below a premise differs, try passing that premise as a lemma argument. | Check that the arguments are in scope at both calls and that the helper is visible through the imports. Count the helper, its arguments, and every replacement. Repeated tactic text alone is only a lead. |
 | 4. Local bindings and steps | On the surviving source, look for unused local facts, duplicate hypotheses, forwarding lemmas, and administrative equality steps. | Check elaborated uses, including implicit arguments and instances. Revisit these sites after settling an enclosing change so the same savings are counted once. |
 
-Within each level, prefer the largest credible **net** saving. A useful extraction can grow temporarily while the new lemma and old proofs coexist. Evaluate the complete patch. Source lines and bytes describe the human-facing change. The union of distinct expressions across affected proof bodies measures structural sharing and can move differently. Record the modules and roots used for a measurement. A local reduction by itself gives no timing result or whole-library size bound.
+Within each level, prefer the largest credible **net** saving. A useful extraction can grow temporarily while the new lemma and old proofs coexist. Evaluate the complete patch. Source lines and bytes describe the human-facing change. The union of distinct expressions across affected proof bodies measures structural sharing and can move differently. Record the modules and roots used for a measurement. For a proposed or revised proof, we also compare elaboration heartbeats for the complete changed declarations with Mathlib’s `#count_heartbeats in`, using the same Lean toolchain, dependencies, imports and options. Patch totals include added helpers and removed declarations. We keep the comparison in the research record and report it upstream when requested. A local reduction by itself gives no timing result or whole-library size bound.
 
 ### Search, rewriting, and validation
 
@@ -129,10 +129,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of November 30, 2026, GitHub records **309 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of November 30, 2026, GitHub records **314 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 246 merged PRs</summary>
+<summary>Current main history · 251 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -382,6 +382,11 @@ As of November 30, 2026, GitHub records **309 merged upstream PRs** from this wo
 | [#11966](https://github.com/leanprover-community/riemann-hypothesis/pull/11966) | refactor(New/OneLift): reuse the conjugate embedding transpose in the gauge bound |
 | [#11975](https://github.com/leanprover-community/riemann-hypothesis/pull/11975) | refactor(New/Appendix): use the form adjoint for the column bound |
 | [#11986](https://github.com/leanprover-community/riemann-hypothesis/pull/11986) | refactor(New/Spanning): obtain the second frame cross term by adjunction |
+| [#11983](https://github.com/leanprover-community/riemann-hypothesis/pull/11983) | refactor(New/Spanning): share Gram change of basis in lattice discriminants |
+| [#11989](https://github.com/leanprover-community/riemann-hypothesis/pull/11989) | refactor(New/Spanning): share division by a rational lattice modulus |
+| [#12001](https://github.com/leanprover-community/riemann-hypothesis/pull/12001) | refactor: use the product norm in adelic volume and lattice index calculations |
+| [#12009](https://github.com/leanprover-community/riemann-hypothesis/pull/12009) | refactor(New/UpperBound): use the graded lattice criterion for the odd string |
+| [#12016](https://github.com/leanprover-community/riemann-hypothesis/pull/12016) | refactor: apply the local-level indicator in the vanishing lift integral |
 
 </details>
 
