@@ -8,11 +8,24 @@ def gh(*args):
     return json.loads(subprocess.check_output(["gh", *args]))
 
 
+def file_report(change, hunks_only):
+    report = {key: change.get(key) for key in ("filename", "previous_filename", "status")}
+    patch = change.get("patch")
+    if hunks_only:
+        report["hunks"] = None if patch is None else [
+            line for line in patch.splitlines() if line.startswith("@@ ")
+        ]
+    else:
+        report["patch"] = patch
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repository", help="OWNER/REPO")
     parser.add_argument("files", nargs="+", help="proposed repository-relative paths")
     parser.add_argument("--author", help="GitHub login for the author's check summary")
+    parser.add_argument("--hunks-only", action="store_true", help="show hunk headers instead of full patches")
     args = parser.parse_args()
     repo = args.repository
     wanted = set(args.files)
@@ -40,9 +53,10 @@ def main():
         hits = [f for page in changes for f in page if wanted.intersection((f["filename"], f.get("previous_filename")))]
         if hits:
             overlaps.append(dict(number=pr["number"], head=pr["headRefOid"], url=pr["url"],
-                                 files=[{k: f.get(k) for k in ("filename", "previous_filename", "status", "patch")}
-                                        for f in hits]))
-    result = dict(base=base, open_prs=len(prs), overlaps=overlaps)
+                                 files=[file_report(f, args.hunks_only) for f in hits]))
+    result = dict(repository=repo, base=base, open_prs=len(prs), overlaps=overlaps,
+                  heads={p["number"]: p["headRefOid"] for p in prs},
+                  batches=[p["number"] for p in prs if p["headRefName"].startswith("batch/")])
     if args.author:
         result["author_prs"] = gh("pr", "list", "--repo", repo, "--state", "open", "--author", args.author,
                                   "--base", base["name"], "--limit", "1000", "--json",
