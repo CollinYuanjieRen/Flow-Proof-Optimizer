@@ -129,10 +129,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of November 27, 2026, GitHub records **128 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of November 30, 2026, GitHub records **283 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 65 merged PRs</summary>
+<summary>Current main history · 220 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -200,7 +200,162 @@ As of November 27, 2026, GitHub records **128 merged upstream PRs** from this wo
 | [#8346](https://github.com/leanprover-community/riemann-hypothesis/pull/8346) | Share the finite-place integrality argument for hermitian pairings |
 | [#8386](https://github.com/leanprover-community/riemann-hypothesis/pull/8386) | Share the sign-case calculation in the Frobenius cycle root lemma |
 | [#8408](https://github.com/leanprover-community/riemann-hypothesis/pull/8408) | refactor(Lib/PadicComparison/HodgeTate): share the Yoneda composition step |
+| [#8434](https://github.com/leanprover-community/riemann-hypothesis/pull/8434) | refactor(Lib/Adelic/QuotientMeasure): share the coset measure unfolding in integration in stages |
+| [#8492](https://github.com/leanprover-community/riemann-hypothesis/pull/8492) | refactor(New/Spanning/Bessel): share the open-cell determinant bound |
+| [#8510](https://github.com/leanprover-community/riemann-hypothesis/pull/8510) | refactor(Lib/Shimura/Eigenspace): reuse the tower model instances |
+| [#8526](https://github.com/leanprover-community/riemann-hypothesis/pull/8526) | refactor(New/Spanning/Bessel): reuse the Bessel graph measure instances |
+| [#8579](https://github.com/leanprover-community/riemann-hypothesis/pull/8579) | refactor(ClassField): use the local Galois lemma for decomposition groups |
+| [#8589](https://github.com/leanprover-community/riemann-hypothesis/pull/8589) | refactor(ClassField): use the existence and density lemmas for Frobenius |
+| [#8640](https://github.com/leanprover-community/riemann-hypothesis/pull/8640) | refactor(New/Spanning): choose the block data directly in FixedLines |
+| [#8653](https://github.com/leanprover-community/riemann-hypothesis/pull/8653) | refactor(Lib/Weil): use the integral and convolution witnesses directly |
+| [#8658](https://github.com/leanprover-community/riemann-hypothesis/pull/8658) | refactor: use the double-coset transporter lemma directly |
 | [#8682](https://github.com/leanprover-community/riemann-hypothesis/pull/8682) | Share the integral factorization for orthogonal sums in the model inner product and the Weil action |
+| [#8707](https://github.com/leanprover-community/riemann-hypothesis/pull/8707) | refactor(Lib/PadicComparison): reuse exactness of the split product sequence |
+| [#8721](https://github.com/leanprover-community/riemann-hypothesis/pull/8721) | refactor(Lib/General/Groups): factor entrywise descent for unitary matrices |
+| [#8728](https://github.com/leanprover-community/riemann-hypothesis/pull/8728) | refactor(Lib): use component formulas for the standard rational embedding |
+| [#8748](https://github.com/leanprover-community/riemann-hypothesis/pull/8748) | refactor(Lib/Adelic): use the Galois action on finite adeles for powers and inverses |
+| [#8761](https://github.com/leanprover-community/riemann-hypothesis/pull/8761) | refactor(Lib): share the unit-lifting argument for integral matrices and finite ideles |
+| [#8790](https://github.com/leanprover-community/riemann-hypothesis/pull/8790) | refactor(Lib/Adelic): share the infinite-place Gram identity for adelic frames |
+| [#8847](https://github.com/leanprover-community/riemann-hypothesis/pull/8847) | refactor(New/Congruences): share the common-denominator argument for Selmer and Ribet cocycles |
+| [#8867](https://github.com/leanprover-community/riemann-hypothesis/pull/8867) | refactor(Lib/GaloisRep/BaseChange): share the Bézout inverse calculation in the global root proof |
+| [#8873](https://github.com/leanprover-community/riemann-hypothesis/pull/8873) | refactor(Lib/GaloisRep/BaseChange): use the finite-adele presentations in global root gluing |
+| [#8903](https://github.com/leanprover-community/riemann-hypothesis/pull/8903) | refactor(New/Congruences): reuse division by E in the power series expansion |
+| [#8929](https://github.com/leanprover-community/riemann-hypothesis/pull/8929) | refactor(New/Congruences): reuse the determinant identity in the Ribet argument |
+| [#8937](https://github.com/leanprover-community/riemann-hypothesis/pull/8937) | refactor(New): share the Gaussian integral formula for polynomial jets |
+| [#8990](https://github.com/leanprover-community/riemann-hypothesis/pull/8990) | refactor(New/UpperBound): use Mathlib’s ring homomorphism lemmas in Depth |
+| [#9058](https://github.com/leanprover-community/riemann-hypothesis/pull/9058) | refactor(Lib/Shimura): share the level criterion for translated moduli points |
+| [#9092](https://github.com/leanprover-community/riemann-hypothesis/pull/9092) | refactor(Lib/Cohomology/Etale): share restriction laws for cohomology comparisons |
+| [#9105](https://github.com/leanprover-community/riemann-hypothesis/pull/9105) | refactor(DecompositionCompletion): identify the common fixed subfield |
+| [#9106](https://github.com/leanprover-community/riemann-hypothesis/pull/9106) | refactor(PerfectLine): evaluate sections uniformly on generators |
+| [#9110](https://github.com/leanprover-community/riemann-hypothesis/pull/9110) | refactor(PeriodMatrixBasis): lift the adjugate row identity once |
+| [#9111](https://github.com/leanprover-community/riemann-hypothesis/pull/9111) | refactor(RealTheta): derive the coordinate pairing from the splitting identity |
+| [#9113](https://github.com/leanprover-community/riemann-hypothesis/pull/9113) | refactor(IsotropicSplitting): exchange frames in the dual coordinate identities |
+| [#9116](https://github.com/leanprover-community/riemann-hypothesis/pull/9116) | refactor(IsotropicSplitting): reuse the inverse action on a frame |
+| [#9129](https://github.com/leanprover-community/riemann-hypothesis/pull/9129) | refactor(UnimodularCoefficients): specialize the closure identity to the center |
+| [#9152](https://github.com/leanprover-community/riemann-hypothesis/pull/9152) | refactor: share the translated theta-square identity |
+| [#9160](https://github.com/leanprover-community/riemann-hypothesis/pull/9160) | refactor: prove compact support in frame coordinates |
+| [#9171](https://github.com/leanprover-community/riemann-hypothesis/pull/9171) | refactor: read the adjugate identity through the scalar algebra map |
+| [#9175](https://github.com/leanprover-community/riemann-hypothesis/pull/9175) | refactor: share the opposite-row formula for split Gram products |
+| [#9191](https://github.com/leanprover-community/riemann-hypothesis/pull/9191) | refactor: compute the orthogonal lift pairings through the link |
+| [#9196](https://github.com/leanprover-community/riemann-hypothesis/pull/9196) | refactor: share the integral change of saturated lattice basis |
+| [#9213](https://github.com/leanprover-community/riemann-hypothesis/pull/9213) | refactor: derive the Flensted-Jensen shift from triangular equivariance |
+| [#9260](https://github.com/leanprover-community/riemann-hypothesis/pull/9260) | refactor(New/Congruences): use the generator span in Ribet’s construction |
+| [#9303](https://github.com/leanprover-community/riemann-hypothesis/pull/9303) | refactor(Lib/Adelic): share the class integral formula for archimedean averages |
+| [#9318](https://github.com/leanprover-community/riemann-hypothesis/pull/9318) | refactor(New/Derivatives/Sharpness): reuse integral rescaling for bounded p-adic linear forms |
+| [#9328](https://github.com/leanprover-community/riemann-hypothesis/pull/9328) | refactor(New/Spanning): share rank–nullity for frame orthogonal complements |
+| [#9438](https://github.com/leanprover-community/riemann-hypothesis/pull/9438) | refactor(DiscreteSeries): use the support of the signed adjoint in the highest-vector argument |
+| [#9456](https://github.com/leanprover-community/riemann-hypothesis/pull/9456) | refactor: use the maximal compact block construction for isotropic frames |
+| [#9476](https://github.com/leanprover-community/riemann-hypothesis/pull/9476) | refactor(New/Derivatives): share the cyclotomic derivative calculation |
+| [#9483](https://github.com/leanprover-community/riemann-hypothesis/pull/9483) | refactor(Lib/Cohomology): share the Nakayama step for reduced coincidences |
+| [#9491](https://github.com/leanprover-community/riemann-hypothesis/pull/9491) | refactor: share the idelic description of the trace dual |
+| [#9510](https://github.com/leanprover-community/riemann-hypothesis/pull/9510) | refactor(Lib/GaloisRep): share the support argument for local translates |
+| [#9527](https://github.com/leanprover-community/riemann-hypothesis/pull/9527) | refactor: use unbounded integer multiples in the pro-Iwahori intersection |
+| [#9530](https://github.com/leanprover-community/riemann-hypothesis/pull/9530) | refactor: share the integral hyperbolic pairs in two Gram bases |
+| [#9536](https://github.com/leanprover-community/riemann-hypothesis/pull/9536) | refactor(New/OneLift): share the integral matrix of a divided lattice |
+| [#9552](https://github.com/leanprover-community/riemann-hypothesis/pull/9552) | refactor(New/Spanning): share the coordinate pairing in Bessel orthogonality |
+| [#9579](https://github.com/leanprover-community/riemann-hypothesis/pull/9579) | refactor(Lib/GaloisRep): share the semiprime span projection argument |
+| [#9590](https://github.com/leanprover-community/riemann-hypothesis/pull/9590) | refactor(Lib/SiegelWeil): use the open support of the vacuum coefficient |
+| [#9597](https://github.com/leanprover-community/riemann-hypothesis/pull/9597) | refactor(New/OneLift): apply the test column criterion at every place |
+| [#9608](https://github.com/leanprover-community/riemann-hypothesis/pull/9608) | refactor(New/Spanning): use orthonormal basis columns for the Bessel frame |
+| [#9614](https://github.com/leanprover-community/riemann-hypothesis/pull/9614) | refactor(New/Spanning): share the Gram matrix of the Bessel frame |
+| [#9619](https://github.com/leanprover-community/riemann-hypothesis/pull/9619) | refactor(New/Derivatives): factor the tight-frame geometric sum using Tau Ceti |
+| [#9630](https://github.com/leanprover-community/riemann-hypothesis/pull/9630) | refactor: share volume preservation for changes of Gram coordinates |
+| [#9651](https://github.com/leanprover-community/riemann-hypothesis/pull/9651) | refactor(New/Spanning): share the support argument for lower-floor integrals |
+| [#9662](https://github.com/leanprover-community/riemann-hypothesis/pull/9662) | refactor(Determinant): share the change of basis for equal inverse rows |
+| [#9745](https://github.com/leanprover-community/riemann-hypothesis/pull/9745) | refactor(Lib/Weil): use the scalar action on the lattice quotient |
+| [#9750](https://github.com/leanprover-community/riemann-hypothesis/pull/9750) | refactor: use adjoin_le in the Stickelberger bound |
+| [#9756](https://github.com/leanprover-community/riemann-hypothesis/pull/9756) | refactor(New/UpperBound): use base change for the letter representation |
+| [#9765](https://github.com/leanprover-community/riemann-hypothesis/pull/9765) | refactor(Lib/ClassField): identify the kernel of Galois restriction |
+| [#9782](https://github.com/leanprover-community/riemann-hypothesis/pull/9782) | refactor(OneLift): recover integral coordinates from the Gram matrix |
+| [#9785](https://github.com/leanprover-community/riemann-hypothesis/pull/9785) | refactor(Lib/Adelic/Witt): share the Gram identity for isotropic frames |
+| [#9793](https://github.com/leanprover-community/riemann-hypothesis/pull/9793) | refactor: use the endpoint power bound in Mellin integrals |
+| [#9796](https://github.com/leanprover-community/riemann-hypothesis/pull/9796) | refactor: share the Frobenius trace limit for attached representations |
+| [#9803](https://github.com/leanprover-community/riemann-hypothesis/pull/9803) | refactor(Lib/LocalGL): use the hyperplane subgroup in the label character proof |
+| [#9806](https://github.com/leanprover-community/riemann-hypothesis/pull/9806) | refactor(Lib/GLn): share the coordinate lift for the two hook numbers |
+| [#9813](https://github.com/leanprover-community/riemann-hypothesis/pull/9813) | refactor: use scalar residue equality in the primitivity proof |
+| [#9815](https://github.com/leanprover-community/riemann-hypothesis/pull/9815) | refactor: reuse the evaluation formula for integral matrix lifts |
+| [#9819](https://github.com/leanprover-community/riemann-hypothesis/pull/9819) | refactor(New/Spanning): share the frame coordinate scaling identity |
+| [#9823](https://github.com/leanprover-community/riemann-hypothesis/pull/9823) | refactor(Lib/Weil/Fock): use the equalizer of the vacuum functionals |
+| [#9829](https://github.com/leanprover-community/riemann-hypothesis/pull/9829) | refactor(Lib/Weil/DualPair): share the product rule for sign-block minors |
+| [#9837](https://github.com/leanprover-community/riemann-hypothesis/pull/9837) | refactor: reuse the block left inverse in a kernel extension |
+| [#9840](https://github.com/leanprover-community/riemann-hypothesis/pull/9840) | refactor: use degree bounds for Bessel string-map agreement |
+| [#9877](https://github.com/leanprover-community/riemann-hypothesis/pull/9877) | refactor(Adelic): share the projection identity for supported elements |
+| [#9906](https://github.com/leanprover-community/riemann-hypothesis/pull/9906) | refactor(New/Spanning/Frames): share the pivot integral bound |
+| [#10127](https://github.com/leanprover-community/riemann-hypothesis/pull/10127) | refactor(Lib/Adelic/QuotientMeasure): reuse the proper-action orbit cutoff |
+| [#10130](https://github.com/leanprover-community/riemann-hypothesis/pull/10130) | refactor(Lib/DiscreteSeries/Holomorphic): use upper half-plane periodicity for transvections |
+| [#10170](https://github.com/leanprover-community/riemann-hypothesis/pull/10170) | refactor(Lib/PadicHodge): map matrix-vector products in Hodge coordinates |
+| [#10208](https://github.com/leanprover-community/riemann-hypothesis/pull/10208) | refactor(Lib/Shimura/Uniformisation): use the affine dominance criterion for valuative arcs |
+| [#10302](https://github.com/leanprover-community/riemann-hypothesis/pull/10302) | refactor(Lib/PadicHodge): share the Galois action on tilt coordinates |
+| [#10330](https://github.com/leanprover-community/riemann-hypothesis/pull/10330) | refactor(Lib/Weil/Periods): deduce Bessel row additivity from graded multiplication |
+| [#10360](https://github.com/leanprover-community/riemann-hypothesis/pull/10360) | refactor(Lib/General/LinearAlgebra): clear columns by transposing row reduction |
+| [#10388](https://github.com/leanprover-community/riemann-hypothesis/pull/10388) | refactor(New/Congruences): use the matrix polynomial equivalence on scalar matrices |
+| [#10425](https://github.com/leanprover-community/riemann-hypothesis/pull/10425) | refactor(Lib/PadicHodge/Kisin): transport separatedness along the chart algebra map |
+| [#10502](https://github.com/leanprover-community/riemann-hypothesis/pull/10502) | refactor(Lib/PadicComparison/Descent): use the Witt ideal criterion for the Fontaine kernel |
+| [#10606](https://github.com/leanprover-community/riemann-hypothesis/pull/10606) | refactor(Lib/SiegelWeil): descend properness through polar coordinates |
+| [#10629](https://github.com/leanprover-community/riemann-hypothesis/pull/10629) | refactor(Lib/General/NumberTheory): commute conjugation with polynomial evaluation |
+| [#10656](https://github.com/leanprover-community/riemann-hypothesis/pull/10656) | refactor(New/Spanning): use the affine coordinate embedding in the Bessel integral |
+| [#10679](https://github.com/leanprover-community/riemann-hypothesis/pull/10679) | refactor(Lib/Adelic): read the norm of a local idele off its local factors |
+| [#10696](https://github.com/leanprover-community/riemann-hypothesis/pull/10696) | refactor(Lib/SiegelWeil): use the Levi block formula for continuity |
+| [#10771](https://github.com/leanprover-community/riemann-hypothesis/pull/10771) | refactor(New/UpperBound): share the monomial expansion under a ring map |
+| [#10809](https://github.com/leanprover-community/riemann-hypothesis/pull/10809) | refactor(Lib/Adelic): share the integrality test at a single place |
+| [#10859](https://github.com/leanprover-community/riemann-hypothesis/pull/10859) | refactor(Lib/PadicHodge): use adic completeness of the tilt |
+| [#10868](https://github.com/leanprover-community/riemann-hypothesis/pull/10868) | refactor(Lib/GaloisRep): use disjoint support for integral translations |
+| [#10872](https://github.com/leanprover-community/riemann-hypothesis/pull/10872) | refactor(New/Derivatives): simplify the linear form on one copy |
+| [#10895](https://github.com/leanprover-community/riemann-hypothesis/pull/10895) | refactor(Lib/GaloisRep/BaseChange): use disjoint supports for the remaining places |
+| [#10896](https://github.com/leanprover-community/riemann-hypothesis/pull/10896) | refactor(Lib/GaloisRep/BaseChange): simplify the inertia argument on integral adeles |
+| [#10923](https://github.com/leanprover-community/riemann-hypothesis/pull/10923) | refactor(New/Congruences): identify the idempotent of the empty block |
+| [#10931](https://github.com/leanprover-community/riemann-hypothesis/pull/10931) | refactor(Lib/SiegelWeil): read the skew adele bound from single-place integrality |
+| [#10933](https://github.com/leanprover-community/riemann-hypothesis/pull/10933) | refactor(New/Spanning/Bessel): derive coefficient reproduction from Schur orthogonality |
+| [#10935](https://github.com/leanprover-community/riemann-hypothesis/pull/10935) | refactor(New/Spanning/Unfolding): use the local Bessel formulas directly |
+| [#10975](https://github.com/leanprover-community/riemann-hypothesis/pull/10975) | refactor(Lib/General/Algebra): embed a field in its perfect closure |
+| [#10990](https://github.com/leanprover-community/riemann-hypothesis/pull/10990) | refactor(Lib/DiscreteSeries/Bruhat): use the split Gram column in the Heisenberg pairing |
+| [#11024](https://github.com/leanprover-community/riemann-hypothesis/pull/11024) | refactor(Lib/General/NumberTheory): use the valuation homomorphism for multiset products |
+| [#11031](https://github.com/leanprover-community/riemann-hypothesis/pull/11031) | refactor(Lib/Adelic/Witt): use the dual frame action in the radical center formula |
+| [#11036](https://github.com/leanprover-community/riemann-hypothesis/pull/11036) | refactor(Lib/GaloisRep): check eventual eigenspace membership on finite generators |
+| [#11066](https://github.com/leanprover-community/riemann-hypothesis/pull/11066) | refactor(Lib/GLn/Dual): apply the Cartan intertwining identity directly |
+| [#11071](https://github.com/leanprover-community/riemann-hypothesis/pull/11071) | refactor(New): reuse scale_grind for four exponent bounds |
+| [#11094](https://github.com/leanprover-community/riemann-hypothesis/pull/11094) | refactor(Lib/Adelic/TraceFormula): state the finite part of the conjugate directly in charpoly_atPlace_conj_ratEmbed |
+| [#11106](https://github.com/leanprover-community/riemann-hypothesis/pull/11106) | refactor(New/Spanning/Bessel): use the one-sided inverse for the lattice basis |
+| [#11108](https://github.com/leanprover-community/riemann-hypothesis/pull/11108) | refactor(New/Spanning): use dense range induction for the column lattice span |
+| [#11116](https://github.com/leanprover-community/riemann-hypothesis/pull/11116) | refactor(Lib/Cyclotomic): state the fractional-part distribution in closed form |
+| [#11120](https://github.com/leanprover-community/riemann-hypothesis/pull/11120) | refactor(Lib/SiegelWeil): compare the central translation place by place |
+| [#11126](https://github.com/leanprover-community/riemann-hypothesis/pull/11126) | refactor(New/Spanning): compose the chart maps for the top floor quadric |
+| [#11137](https://github.com/leanprover-community/riemann-hypothesis/pull/11137) | refactor(New/Spanning): apply the box bounds directly to both depth weights |
+| [#11236](https://github.com/leanprover-community/riemann-hypothesis/pull/11236) | refactor(Lib/Adelic/TraceFormula): evaluate the lifted residue coefficient directly |
+| [#11299](https://github.com/leanprover-community/riemann-hypothesis/pull/11299) | refactor(New/UpperBound): evaluate scalar invariance of the source form directly |
+| [#11352](https://github.com/leanprover-community/riemann-hypothesis/pull/11352) | refactor(New/Spanning/Bessel): share conjugation of matrix coefficients |
+| [#11387](https://github.com/leanprover-community/riemann-hypothesis/pull/11387) | refactor(New/OneLift): deduce integrality by evaluating the integral measure |
+| [#11399](https://github.com/leanprover-community/riemann-hypothesis/pull/11399) | refactor(Lib/Weil): obtain the frame identity by inverting its Gram matrix |
+| [#11413](https://github.com/leanprover-community/riemann-hypothesis/pull/11413) | refactor(New/Spanning): realize the column lattice by linear combinations |
+| [#11433](https://github.com/leanprover-community/riemann-hypothesis/pull/11433) | refactor(Lib/General/Algebra): define Ribet cocycles by relation kernels |
+| [#11478](https://github.com/leanprover-community/riemann-hypothesis/pull/11478) | refactor(Lib/General/Algebra): share the torsion range argument for Selmer and Ribet cocycles |
+| [#11498](https://github.com/leanprover-community/riemann-hypothesis/pull/11498) | refactor(Lib/PadicComparison/HodgeTate): use naturality of scaling on forms |
+| [#11504](https://github.com/leanprover-community/riemann-hypothesis/pull/11504) | refactor(Lib/PadicHodge/Crystalline): detect jumps among the spanning forms |
+| [#11522](https://github.com/leanprover-community/riemann-hypothesis/pull/11522) | refactor(Lib/DiscreteSeries/Bruhat): share the dual column of a Heisenberg element |
+| [#11544](https://github.com/leanprover-community/riemann-hypothesis/pull/11544) | refactor(Lib/PadicHodge): share Tate vanishing for open-image groups |
+| [#11547](https://github.com/leanprover-community/riemann-hypothesis/pull/11547) | refactor(Lib/ClassField): share integrality of a localization at a place |
+| [#11553](https://github.com/leanprover-community/riemann-hypothesis/pull/11553) | refactor(Lib/Shimura): share the charting of the model base |
+| [#11556](https://github.com/leanprover-community/riemann-hypothesis/pull/11556) | refactor(Lib/LocalGL): share commutativity of the Iwahori Hecke operators |
+| [#11566](https://github.com/leanprover-community/riemann-hypothesis/pull/11566) | refactor(New/Spanning/Bessel): name the coordinate map defining Bessel Haar measure |
+| [#11573](https://github.com/leanprover-community/riemann-hypothesis/pull/11573) | refactor(New/Spanning): cancel the basis matrix in Gram index invariance |
+| [#11607](https://github.com/leanprover-community/riemann-hypothesis/pull/11607) | refactor: share the degree formula for lattice endomorphisms |
+| [#11643](https://github.com/leanprover-community/riemann-hypothesis/pull/11643) | refactor(New/Derivatives): use the Taylor formula for monomial sections |
+| [#11656](https://github.com/leanprover-community/riemann-hypothesis/pull/11656) | refactor(Lib/Weil): share the weighted integral box for adelic translations |
+| [#11685](https://github.com/leanprover-community/riemann-hypothesis/pull/11685) | refactor(New/Spanning/RemainingTerms): prove sublattice discriminants positive from their chosen basis |
+| [#11688](https://github.com/leanprover-community/riemann-hypothesis/pull/11688) | refactor(New/Derivatives/Vacuum): use linearity of the resolution form on CM scalar multiples |
+| [#11710](https://github.com/leanprover-community/riemann-hypothesis/pull/11710) | refactor(Lib/Weil): construct rational adelic points from the subgroup image |
+| [#11728](https://github.com/leanprover-community/riemann-hypothesis/pull/11728) | refactor(New/Spanning/SecondMoment): use finite-dimensional Frobenius estimates |
+| [#11729](https://github.com/leanprover-community/riemann-hypothesis/pull/11729) | refactor(Lib/Adelic): share rational matrix membership for rational points |
+| [#11730](https://github.com/leanprover-community/riemann-hypothesis/pull/11730) | refactor(Floors): use the adjoint formula for the hyperbolic Gram matrix |
+| [#11739](https://github.com/leanprover-community/riemann-hypothesis/pull/11739) | refactor(Lib/Adelic/Adeles): use library criteria for single and integral finite adeles |
+| [#11754](https://github.com/leanprover-community/riemann-hypothesis/pull/11754) | refactor(Lib/ClassField): use the finite idele divisor in Tate's integral |
+| [#11779](https://github.com/leanprover-community/riemann-hypothesis/pull/11779) | refactor(Lib/Adelic): use the ring of S-integral finite adeles |
+| [#11782](https://github.com/leanprover-community/riemann-hypothesis/pull/11782) | refactor(New/OneLift/HeckeValues): evaluate the theta lifts through the class sum |
+| [#11783](https://github.com/leanprover-community/riemann-hypothesis/pull/11783) | refactor(New/Spanning/SecondMoment): transport near isometry through the range inclusion |
+| [#11802](https://github.com/leanprover-community/riemann-hypothesis/pull/11802) | refactor(Lib/General/Geometry): choose a smooth chart over the whole affine base |
+| [#11810](https://github.com/leanprover-community/riemann-hypothesis/pull/11810) | refactor(Lib/General/Measure): use continuity of the action on L¹ |
+| [#11829](https://github.com/leanprover-community/riemann-hypothesis/pull/11829) | refactor(Lib/Shimura): cancel opposite phases in the theta multiplier |
+| [#11832](https://github.com/leanprover-community/riemann-hypothesis/pull/11832) | refactor(Lib/Adelic): use the completion map to compare local norms |
 
 </details>
 
