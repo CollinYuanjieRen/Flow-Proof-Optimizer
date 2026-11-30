@@ -129,10 +129,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of November 30, 2026, GitHub records **287 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of November 30, 2026, GitHub records **291 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 224 merged PRs</summary>
+<summary>Current main history · 228 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -360,6 +360,10 @@ As of November 30, 2026, GitHub records **287 merged upstream PRs** from this wo
 | [#11837](https://github.com/leanprover-community/riemann-hypothesis/pull/11837) | refactor(DiscreteSeries): share the last-column norm equation |
 | [#11851](https://github.com/leanprover-community/riemann-hypothesis/pull/11851) | refactor(Lib/Adelic/Witt): extend integral columns of a unitary matrix |
 | [#11865](https://github.com/leanprover-community/riemann-hypothesis/pull/11865) | refactor(Lib/General/Geometry): use the coordinate transition identity directly |
+| [#11870](https://github.com/leanprover-community/riemann-hypothesis/pull/11870) | refactor(New/Derivatives): evaluate cyclotomic divisibility directly |
+| [#11871](https://github.com/leanprover-community/riemann-hypothesis/pull/11871) | refactor(Lib/Shimura): share scaling of the Riemann form |
+| [#11874](https://github.com/leanprover-community/riemann-hypothesis/pull/11874) | refactor(New/Derivatives): share the area formula for the CM curve |
+| [#11883](https://github.com/leanprover-community/riemann-hypothesis/pull/11883) | refactor(Spanning): use anisotropy of the standard CM form |
 
 </details>
 
