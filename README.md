@@ -129,10 +129,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of November 30, 2026, GitHub records **297 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of November 30, 2026, GitHub records **301 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 234 merged PRs</summary>
+<summary>Current main history · 238 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -369,7 +369,11 @@ As of November 30, 2026, GitHub records **297 merged upstream PRs** from this wo
 | [#11895](https://github.com/leanprover-community/riemann-hypothesis/pull/11895) | refactor(Lib/Weil): share nonvanishing of Frobenius values |
 | [#11901](https://github.com/leanprover-community/riemann-hypothesis/pull/11901) | refactor(Lib/SiegelWeil): use the Levi block formula in rank-one scaling |
 | [#11906](https://github.com/leanprover-community/riemann-hypothesis/pull/11906) | refactor(Lib/Shimura): group the formal sum by its image subspace |
+| [#11920](https://github.com/leanprover-community/riemann-hypothesis/pull/11920) | refactor(Lib/Weil): share the split-place determinant character formula |
 | [#11926](https://github.com/leanprover-community/riemann-hypothesis/pull/11926) | refactor(Lib/Cyclotomic): use the core factor of the Stickelberger witness |
+| [#11931](https://github.com/leanprover-community/riemann-hypothesis/pull/11931) | refactor(Lib/Shimura): reduce theta chart coordinates along the residue map |
+| [#11935](https://github.com/leanprover-community/riemann-hypothesis/pull/11935) | refactor(Lib/Weil): identify theta functions with the span of the vacuum |
+| [#11936](https://github.com/leanprover-community/riemann-hypothesis/pull/11936) | refactor(Lib/ClassField): use the restriction kernel in the Chebotarev proof |
 
 </details>
 
