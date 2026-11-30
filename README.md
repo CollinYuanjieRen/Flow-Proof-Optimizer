@@ -131,10 +131,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of November 30, 2026, GitHub records **333 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of November 30, 2026, GitHub records **337 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 270 merged PRs</summary>
+<summary>Current main history · 274 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -403,11 +403,15 @@ As of November 30, 2026, GitHub records **333 merged upstream PRs** from this wo
 | [#12080](https://github.com/leanprover-community/riemann-hypothesis/pull/12080) | refactor: count Bessel free entries using the binomial formula |
 | [#12087](https://github.com/leanprover-community/riemann-hypothesis/pull/12087) | Share the right multiplication formula for floor orbit points |
 | [#12121](https://github.com/leanprover-community/riemann-hypothesis/pull/12121) | refactor: share the coefficient norm calculation for finite means |
+| [#12133](https://github.com/leanprover-community/riemann-hypothesis/pull/12133) | refactor(New/OneLift): reuse the smooth pairing defining innerAt |
 | [#12152](https://github.com/leanprover-community/riemann-hypothesis/pull/12152) | refactor: use monotonicity of uniform closure for Weyl coefficients |
 | [#12156](https://github.com/leanprover-community/riemann-hypothesis/pull/12156) | Recognize the stabilizer using the orbit action |
 | [#12163](https://github.com/leanprover-community/riemann-hypothesis/pull/12163) | Reuse the orbit pairing for diagonal frame Gram entries |
 | [#12178](https://github.com/leanprover-community/riemann-hypothesis/pull/12178) | Share the admissibility proof for finite means |
 | [#12189](https://github.com/leanprover-community/riemann-hypothesis/pull/12189) | Use compactness for the relative index of a translated lattice |
+| [#12196](https://github.com/leanprover-community/riemann-hypothesis/pull/12196) | refactor: derive the finite local norm from an idele norm coordinate |
+| [#12200](https://github.com/leanprover-community/riemann-hypothesis/pull/12200) | refactor: reuse inertia vanishing for the chosen Kummer character |
+| [#12201](https://github.com/leanprover-community/riemann-hypothesis/pull/12201) | refactor: cite the circle conjugation identity in the weight-minor average |
 
 </details>
 
