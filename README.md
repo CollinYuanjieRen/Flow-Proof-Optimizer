@@ -139,10 +139,10 @@ A provider wrapper can use the same contract. Model output is advisory text. A p
 
 Four examples show why the useful unit of work varies. Removing an unused Fock pairing block saved **372 source lines** while retaining the public theorem. In partial Hecke duality, applying the forward implication twice with swapped indices and the dual-lattice involution removed the separate converse calculation. In the Hodge–Tate cup projections, two results share the same objectwise splitting. The Fock vacuum refactor provides an example with structural replay: specializing a single proof at both call sites removed 82 source lines and reduced the union of the two measured proof bodies from 32,151 to 24,207 expression nodes. [#1337](https://github.com/leanprover-community/riemann-hypothesis/pull/1337) · [#7344](https://github.com/leanprover-community/riemann-hypothesis/pull/7344) · [#7709](https://github.com/leanprover-community/riemann-hypothesis/pull/7709) · [#4575](https://github.com/leanprover-community/riemann-hypothesis/pull/4575)
 
-As of December 1, 2026, GitHub records **349 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
+As of December 1, 2026, GitHub records **358 merged upstream PRs** from this workflow. We checked their merge commits against both histories. The earlier default-branch history is now preserved on `alpoge`, so the base label displayed by GitHub alone would give a misleading breakdown. These are tool-assisted contributions across successive versions. The list includes proposals that needed mathematical review or an individually written replacement.
 
 <details>
-<summary>Current main history · 286 merged PRs</summary>
+<summary>Current main history · 295 merged PRs</summary>
 
 | PR | Accepted change |
 | --- | --- |
@@ -432,6 +432,15 @@ As of December 1, 2026, GitHub records **349 merged upstream PRs** from this wor
 | [#12484](https://github.com/leanprover-community/riemann-hypothesis/pull/12484) | Use invariance of the maximal ideal under a ring automorphism |
 | [#12542](https://github.com/leanprover-community/riemann-hypothesis/pull/12542) | Use ideal factorization in the quadratic splitting criterion |
 | [#12600](https://github.com/leanprover-community/riemann-hypothesis/pull/12600) | Share the domination argument for termwise right convolution |
+| [#12661](https://github.com/leanprover-community/riemann-hypothesis/pull/12661) | Deduce invertibility from the adelic norm |
+| [#12686](https://github.com/leanprover-community/riemann-hypothesis/pull/12686) | Identify the fixed-string stabilizer by its columns |
+| [#12695](https://github.com/leanprover-community/riemann-hypothesis/pull/12695) | Reuse the lowest-term criterion for the theta product |
+| [#12703](https://github.com/leanprover-community/riemann-hypothesis/pull/12703) | Use the cyclic submodule equivalence for the torsion embedding |
+| [#12711](https://github.com/leanprover-community/riemann-hypothesis/pull/12711) | Share the choice of a lattice in each ideal class |
+| [#12726](https://github.com/leanprover-community/riemann-hypothesis/pull/12726) | Compose the substitutions in the jet scaling formula |
+| [#12729](https://github.com/leanprover-community/riemann-hypothesis/pull/12729) | Apply the unit criterion to the scaled theta product |
+| [#12736](https://github.com/leanprover-community/riemann-hypothesis/pull/12736) | Deduce closure under rescaling from closure under substitution |
+| [#12741](https://github.com/leanprover-community/riemann-hypothesis/pull/12741) | Evaluate doubling forms over the valuation ring |
 
 </details>
 
