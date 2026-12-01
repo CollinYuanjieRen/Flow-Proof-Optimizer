@@ -169,7 +169,10 @@ def propose(sources, objects, provider, consumer, pairs, root_namespaces=None):
         patch.extend(difflib.unified_diff(source.splitlines(True), result.splitlines(True),
                      fromfile=f"a/src/{rel}", tofile=f"b/src/{rel}"))
     if min(lines_saved, bytes_saved) <= 0:
-        raise ValueError("the complete patch must reduce both source lines and bytes")
+        raise ValueError(
+            "the complete patch must reduce both source lines and bytes"
+            f" (before minus after: {lines_saved:+d} lines, {bytes_saved:+d} UTF-8 bytes)"
+        )
     return patch
 
 
