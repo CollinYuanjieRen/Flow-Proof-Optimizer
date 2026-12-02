@@ -4,7 +4,7 @@
 
 Flow Proof Optimizer finds unused and repeated derivations in Lean 4 projects. Give it a built project and the names of the theorems you care about. It traces their dependencies, locates candidate changes in the source, and gives you evidence to decide which changes to make. For supported patterns it can extract a shared lemma, compile the replacements at their original call sites, and replay their proof terms.
 
-The scanners, patch generator, replay checks, and size measurements run locally with Python and Lean. An optional model interface supports mathematical review when a candidate needs an insight, such as recognizing that one implication follows from the other by an involution. Some upstream patches were written this way after deterministic discovery.
+The scanners, patch generator, replay checks, and size measurements run locally with Python and Lean. An optional model interface supports mathematical review when a candidate needs an insight, such as recognizing that one implication follows from the other by an involution. In upstream work, reading a related proof or a recent change has also supplied the key lemma, and a model has helped draft the replacement.
 
 The [Flow Proof Optimizer skill](skills/flow-proof-optimizer/SKILL.md) guides an agent through candidate selection, whole-patch measurement and upstream delivery. To install it for Codex, link the `skills/flow-proof-optimizer` directory from this checkout into your Codex skills directory.
 
@@ -64,10 +64,18 @@ lake env python3 "$FLOW/tools/share_construction.py" src .lake/build/lib/lean \
 
 Pass each project-specific Lean option with a repeated `--lean-arg=...` so compilation uses the same settings as the baseline. The output directory must be new. An experiment can finish with no accepted patch. Inspect its trial results to distinguish a source-size rejection, an unavailable premise, and a failed replay. To see a provably canonical fragment, run `lake env lean theory/EqualityCleanup.lean` in this repository. For labelled equality certificates with fixed endpoints, four rules remove left and right reflexivity units, double symmetry, and symmetry of reflexivity. The Lean development proves that the normal form is reachable and minimizes constructor count in its rule-generated equivalence class. It also gives two distinct terminal results for a different pair of rules. The general RH optimizer makes no global minimality claim. [Checked development](theory/EqualityCleanup.lean)
 
-To inspect possible upstream overlap, run the read-only command below with GitHub CLI access. The JSON includes same-file patches, every open PR head on the default branch, and the numbers of open `batch/` branches. Use `--hunks-only` for a compact view of touched ranges. A null patch or hunk list means GitHub omitted the patch. Refresh the snapshot before pushing and inspect the actual edits for overlap. When the hosted file list looks unexpectedly broad, compare the pinned upstream and head SHAs with `git diff BASE_SHA...HEAD_SHA` to see what the head contributes relative to their common ancestor.
+To inspect possible upstream overlap, run the read-only command below with GitHub CLI access. The JSON includes same-file patches, every open PR head on the default branch, and the numbers of open `batch/` branches. Use `--hunks-only` for a compact view of touched ranges. Refresh the snapshot before pushing.
 
 ```sh
 python3 tools/upstream.py OWNER/REPO src/MyProject/Provider.lean --author GITHUB_LOGIN
+```
+
+A matching file with a null patch or hunk list still needs inspection. When GitHub omits the patch or lists unexpected files, use the base commit (`base.target.oid`) and the matching PR’s `head` from the report. In the upstream checkout, fetch the PR head if needed. If the fetched SHA differs from the recorded head, refresh the report. With both recorded commits available, compare from their common ancestor, limiting the diff to the relevant path. For a rename, include both filenames.
+
+```sh
+git fetch UPSTREAM_REMOTE pull/PR_NUMBER/head
+git rev-parse FETCH_HEAD
+git diff BASE_SHA...HEAD_SHA -- PATH
 ```
 
 ### Reuse an existing proof at a selected cut
@@ -121,7 +129,7 @@ python3 tools/review.py .flow/tiny/report.json 0 --source examples/tiny/src \
   --command claude -p --output-format text --tools "" --no-session-persistence
 ```
 
-A provider wrapper can use the same contract. Model output is advisory text. A proposed rewrite still goes through local Lean checks and the same size accounting. Use the packet preview to see what you would share with a provider. [Adapter](tools/review.py)
+A provider wrapper can use the same contract. Model output is advisory text. When describing a result, credit the search with the candidate it actually found. If reading the source supplied the decisive lemma or a model helped choose it or write the proof, say so when reporting that assistance. Local Lean replay and size measurements check the resulting patch. Use the packet preview to see what you would share with a provider. [Adapter](tools/review.py)
 
 ## Bibliography and connections to the implementation
 
