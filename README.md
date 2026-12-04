@@ -64,6 +64,14 @@ lake env python3 "$FLOW/tools/share_construction.py" src .lake/build/lib/lean \
 
 Pass each project-specific Lean option with a repeated `--lean-arg=...` so compilation uses the same settings as the baseline. The output directory must be new. An experiment can finish with no accepted patch. Inspect its trial results to distinguish a source-size rejection, an unavailable premise, and a failed replay. To see a provably canonical fragment, run `lake env lean theory/EqualityCleanup.lean` in this repository. For labelled equality certificates with fixed endpoints, four rules remove left and right reflexivity units, double symmetry, and symmetry of reflexivity. The Lean development proves that the normal form is reachable and minimizes constructor count in its rule-generated equivalence class. It also gives two distinct terminal results for a different pair of rules. The general RH optimizer makes no global minimality claim. [Checked development](theory/EqualityCleanup.lean)
 
+When a merged change makes a library lemma available, inspect how the surrounding proof uses it. This query lists the direct callers of a declaration that are reachable from one theorem root in the checked graph:
+
+```sh
+python3 tools/root_paths.py direct-callers .flow/report/graph.jsonl.gz MyProject.Provider --root MyProject.Main
+```
+
+A direct caller gives a place to read. Check whether the lemma supplies a whole derivation there or makes a premise redundant. When generalizing a public statement, check all its callers, including those outside the selected root. Record the source and proof-graph change for the complete rewrite.
+
 To inspect possible upstream overlap, run the read-only command below with GitHub CLI access. The JSON includes same-file patches, every open PR head on the default branch, and the numbers of open `batch/` branches. Use `--hunks-only` for a compact view of touched ranges. Refresh the snapshot before pushing.
 
 ```sh
