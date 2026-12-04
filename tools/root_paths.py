@@ -1,10 +1,12 @@
 """Query checked type/value dependency paths from Main's roots to selected declarations."""
 import argparse
+import gzip
 from collections import defaultdict, deque
 from graphlib import TopologicalSorter
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 
 def linked_reachability(rows, roots, targets):
@@ -121,8 +123,42 @@ def query(scanner, objects, modules, target_module, seeds, root_module, roots):
     return result
 
 
+def direct_callers(graph, root, target):
+    """Return the owners of direct checked references reachable from one root."""
+    reachable = closure([root], {name: edges for name, (_, edges) in graph.items()})
+    callers = []
+    for name in reachable:
+        module, edges = graph[name]
+        if target in edges:
+            callers.append([module, name])
+    return sorted(callers)
+
+
+def direct_callers_cli(argv):
+    parser = argparse.ArgumentParser(
+        prog="root_paths.py direct-callers",
+        description="List direct checked callers within the slice of one theorem root.",
+    )
+    parser.add_argument("graph", type=Path, help="LinkedRoots graph.jsonl.gz")
+    parser.add_argument("target", help="fully qualified dependency name")
+    parser.add_argument("--root", required=True, help="fully qualified theorem root")
+    args = parser.parse_args(argv)
+    with gzip.open(args.graph, "rt") as stream:
+        graph = dict(map(json.loads, stream))
+    if args.root not in graph:
+        parser.error(f"root is absent from linked graph: {args.root}")
+    print(json.dumps(direct_callers(graph, args.root, args.target), ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["direct-callers"]:
+        direct_callers_cli(sys.argv[2:])
+        sys.exit(0)
+
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="For an existing linked graph, see root_paths.py direct-callers --help.",
+    )
     p.add_argument("objects", type=Path, help="project .lake/build/lib/lean on the selected revision")
     p.add_argument("scanner", type=Path)
     p.add_argument("target_module")
